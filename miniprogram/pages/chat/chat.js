@@ -6,33 +6,52 @@ Page({
     inputValue: '',
     otherUserId: '',
     otherAvatar: '',
+    otherNickName: '',
     myId: '',
     myAvatar: '',
     lastMsgId: '',
     productId: '',
+    sending: false,
   },
 
   async onLoad(options) {
-    this.setData({ otherUserId: options.userId, productId: options.productId || '' });
+    const userInfo = getApp().globalData.userInfo;
+    const myId = userInfo ? userInfo.openid : await cloud.getMyId();
+    const myAvatar = userInfo ? userInfo.avatarUrl : '';
 
-    const { openid } = await cloud.getOpenId();
-    this.setData({ myId: openid });
-
-    const userRes = await cloud.db.collection('users').where({ openid }).get();
-    if (userRes.data.length > 0) {
-      this.setData({ myAvatar: userRes.data[0].avatarUrl });
-    }
+    this.setData({
+      otherUserId: options.userId,
+      productId: options.productId || '',
+      myId,
+      myAvatar,
+    });
 
     const otherRes = await cloud.db.collection('users').where({ openid: options.userId }).get();
     if (otherRes.data.length > 0) {
-      this.setData({ otherAvatar: otherRes.data[0].avatarUrl });
+      this.setData({
+        otherAvatar: otherRes.data[0].avatarUrl,
+        otherNickName: otherRes.data[0].nickName,
+      });
       wx.setNavigationBarTitle({ title: otherRes.data[0].nickName });
     }
 
     this.loadMessages();
     this.markAsRead();
 
-    this.pollTimer = setInterval(() => this.loadMessages(), 3000);
+    this.pollTimer = setInterval(() => this.loadMessages(), 5000);
+  },
+
+  onHide() {
+    if (this.pollTimer) {
+      clearInterval(this.pollTimer);
+      this.pollTimer = null;
+    }
+  },
+
+  onShow() {
+    if (!this.pollTimer) {
+      this.pollTimer = setInterval(() => this.loadMessages(), 5000);
+    }
   },
 
   onUnload() {
@@ -40,24 +59,34 @@ Page({
   },
 
   async loadMessages() {
-    const ids = [this.data.myId, this.data.otherUserId].sort();
-    const conversationId = ids.join('_');
+    try {
+      const ids = [this.data.myId, this.data.otherUserId].sort();
+      const conversationId = ids.join('_');
 
-    const res = await cloud.callFunction('chat', {
-      action: 'history',
-      conversationId,
-    });
+      const res = await cloud.callFunction('chat', {
+        action: 'history',
+        conversationId,
+      });
 
-    this.setData({
-      messages: res.result.messages,
-      lastMsgId: `msg-${res.result.messages.length - 1}`,
-    });
+      if (res.result && res.result.messages) {
+        this.setData({
+          messages: res.result.messages,
+          lastMsgId: `msg-${res.result.messages.length - 1}`,
+        });
+      }
+    } catch (e) {
+      // 静默处理轮询失败
+    }
   },
 
   async markAsRead() {
-    const ids = [this.data.myId, this.data.otherUserId].sort();
-    const conversationId = ids.join('_');
-    await cloud.callFunction('chat', { action: 'read', conversationId });
+    try {
+      const ids = [this.data.myId, this.data.otherUserId].sort();
+      const conversationId = ids.join('_');
+      await cloud.callFunction('chat', { action: 'read', conversationId });
+    } catch (e) {
+      // 忽略已读标记失败
+    }
   },
 
   onInput(e) {
@@ -66,44 +95,63 @@ Page({
 
   async sendText() {
     const content = this.data.inputValue.trim();
-    if (!content) return;
+    if (!content || this.data.sending) return;
 
-    this.setData({ inputValue: '' });
+    this.setData({ sending: true, inputValue: '' });
 
-    await cloud.callFunction('chat', {
-      action: 'send',
-      toUserId: this.data.otherUserId,
-      content,
-      type: 'text',
-      productId: this.data.productId,
-    });
+    try {
+      await cloud.callFunction('chat', {
+        action: 'send',
+        toUserId: this.data.otherUserId,
+        content,
+        type: 'text',
+        productId: this.data.productId,
+      });
+      this.loadMessages();
+    } catch (e) {
+      wx.showToast({ title: '发送失败', icon: 'none' });
+    }
 
-    this.loadMessages();
+    this.setData({ sending: false });
   },
 
   async sendImage() {
-    const res = await wx.chooseMedia({
-      count: 1,
-      mediaType: ['image'],
-      sourceType: ['album', 'camera'],
-    });
+    if (this.data.sending) return;
 
-    const filePath = res.tempFiles[0].tempFilePath;
-    const ext = filePath.split('.').pop();
+    try {
+      const res = await wx.chooseMedia({
+        count: 1,
+        mediaType: ['image'],
+        sourceType: ['album', 'camera'],
+        sizeType: ['compressed'],
+      });
 
-    const uploadRes = await wx.cloud.uploadFile({
-      cloudPath: `chat/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`,
-      filePath,
-    });
+      this.setData({ sending: true });
+      wx.showLoading({ title: '发送中...' });
 
-    await cloud.callFunction('chat', {
-      action: 'send',
-      toUserId: this.data.otherUserId,
-      content: uploadRes.fileID,
-      type: 'image',
-    });
+      const filePath = res.tempFiles[0].tempFilePath;
+      const ext = filePath.split('.').pop() || 'jpg';
 
-    this.loadMessages();
+      const uploadRes = await wx.cloud.uploadFile({
+        cloudPath: `chat/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`,
+        filePath,
+      });
+
+      await cloud.callFunction('chat', {
+        action: 'send',
+        toUserId: this.data.otherUserId,
+        content: uploadRes.fileID,
+        type: 'image',
+      });
+
+      wx.hideLoading();
+      this.loadMessages();
+    } catch (e) {
+      wx.hideLoading();
+      wx.showToast({ title: '发送失败', icon: 'none' });
+    }
+
+    this.setData({ sending: false });
   },
 
   previewMsgImage(e) {

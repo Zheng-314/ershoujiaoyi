@@ -6,7 +6,9 @@
     "pages/chat-list/chat-list",
     "pages/chat/chat",
     "pages/transactions/transactions",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/privacy/privacy",
+    "pages/agreement/agreement"
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",
@@ -39,5 +41,6 @@
       }
     ]
   },
+  "requiredPrivateInfos": [],
   "sitemapLocation": "sitemap.json"
 }

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="section">
+    <text class="title">深大二手交易平台 用户协议</text>
+    <text class="date">更新日期：2025年5月21日</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">一、总则</text>
+    <text class="content">1.1 深大二手交易平台（以下简称"本平台"）是面向深圳大学师生的二手物品信息交流平台。\n1.2 使用本平台即表示您同意遵守本协议。\n1.3 本平台仅提供信息发布和沟通服务，不参与任何交易环节。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">二、用户行为规范</text>
+    <text class="content">2.1 您应确保发布的信息真实、准确、完整。\n2.2 禁止发布违法违规、侵权、虚假的商品信息。\n2.3 禁止发布涉及黄赌毒、暴力、政治敏感等内容。\n2.4 禁止利用本平台进行欺诈、诈骗等违法行为。\n2.5 请文明交流，禁止骚扰、辱骂其他用户。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">三、交易规则</text>
+    <text class="content">3.1 本平台不提供任何在线支付服务。\n3.2 买卖双方应自行协商交易方式、时间和地点。\n3.3 建议在校内公共场所进行当面交易。\n3.4 交易风险由用户自行承担，请注意甄别商品质量。\n3.5 如发生纠纷，请双方友好协商解决。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">四、免责声明</text>
+    <text class="content">4.1 本平台不对商品质量、交易安全做任何担保。\n4.2 因用户之间交易产生的任何损失，本平台不承担责任。\n4.3 因不可抗力导致的服务中断，本平台不承担责任。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">五、账号管理</text>
+    <text class="content">5.1 您有义务妥善保管账号信息。\n5.2 如发现账号被盗用，请及时联系我们。\n5.3 违反本协议的用户，平台有权暂停或终止其服务。</text>
+  </view>
+</view>

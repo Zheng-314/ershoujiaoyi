@@ -7,8 +7,26 @@ App({
     wx.cloud.init({
       traceUser: true,
     });
+
+    this.login();
   },
+
+  async login() {
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'login',
+        data: { action: 'login' },
+      });
+      this.globalData.userInfo = res.result.user;
+      this.globalData.isNewUser = res.result.isNew;
+    } catch (e) {
+      console.error('登录失败', e);
+    }
+  },
+
   globalData: {
     userInfo: null,
+    isNewUser: false,
+    needRefresh: false,
   },
 });

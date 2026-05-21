@@ -13,7 +13,7 @@ Page({
   },
 
   async loadUser() {
-    const { openid } = await cloud.getOpenId();
+    const openid = await cloud.getMyId();
     const res = await cloud.db.collection('users').where({ openid }).get();
     if (res.data.length > 0) {
       this.setData({ user: res.data[0] });
@@ -33,6 +33,14 @@ Page({
     wx.showToast({ title: '收藏功能开发中', icon: 'none' });
   },
 
+  goPrivacy() {
+    wx.navigateTo({ url: '/pages/privacy/privacy' });
+  },
+
+  goAgreement() {
+    wx.navigateTo({ url: '/pages/agreement/agreement' });
+  },
+
   editProfile() {
     this.setData({
       showEdit: true,
@@ -47,6 +55,8 @@ Page({
   closeEdit() {
     this.setData({ showEdit: false });
   },
+
+  noop() {},
 
   onEditInput(e) {
     const field = e.currentTarget.dataset.field;

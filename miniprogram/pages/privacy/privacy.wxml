@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="section">
+    <text class="title">深大二手交易平台 隐私保护指引</text>
+    <text class="date">更新日期：2025年5月21日</text>
+    <text class="date">生效日期：2025年5月21日</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">一、信息收集</text>
+    <text class="content">我们收集以下信息以提供服务：\n1. 微信头像和昵称：用于展示您的用户身份\n2. 您主动填写的联系方式和校区信息：用于买卖双方线下交易沟通\n3. 您发布的商品信息：包括标题、描述、价格、图片等\n4. 聊天记录：用于买卖双方沟通协商</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">二、信息使用</text>
+    <text class="content">我们仅将收集的信息用于：\n1. 提供二手商品发布和浏览服务\n2. 为买卖双方提供即时沟通功能\n3. 保障平台安全和交易诚信</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">三、信息存储</text>
+    <text class="content">1. 您的信息存储在微信云开发服务中，采用加密存储\n2. 未经您的同意，我们不会向第三方共享您的个人信息\n3. 您可以随时在个人中心修改或删除您的信息</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">四、信息安全</text>
+    <text class="content">1. 我们采用业界通行的安全技术和管理措施保护您的信息\n2. 请您妥善保管您的微信账号和登录设备\n3. 如发现信息泄露，请及时联系我们</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">五、您的权利</text>
+    <text class="content">1. 您有权查阅、修改、删除您的个人信息\n2. 您可以注销账号，注销后您的信息将被删除\n3. 您可以联系我们行使上述权利</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">六、联系我们</text>
+    <text class="content">如对本隐私保护指引有任何疑问，请通过个人中心的反馈功能联系我们。</text>
+  </view>
+</view>

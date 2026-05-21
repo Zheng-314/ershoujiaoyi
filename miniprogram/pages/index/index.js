@@ -18,6 +18,7 @@ Page({
     page: 1,
     loading: false,
     hasMore: true,
+    firstLoad: true,
   },
 
   onLoad() {
@@ -55,14 +56,19 @@ Page({
         keyword: this.data.keyword,
       });
 
-      const newProducts = res.result.list;
+      const newProducts = res.result.list || [];
       this.setData({
         products: this.data.page === 1 ? newProducts : this.data.products.concat(newProducts),
         page: this.data.page + 1,
         hasMore: newProducts.length >= 20,
+        firstLoad: false,
       });
     } catch (e) {
       console.error('加载商品失败', e);
+      if (this.data.products.length === 0) {
+        this.setData({ firstLoad: false });
+      }
+      wx.showToast({ title: '加载失败，请下拉刷新', icon: 'none' });
     }
 
     this.setData({ loading: false });

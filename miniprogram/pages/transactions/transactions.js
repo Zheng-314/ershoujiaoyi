@@ -9,8 +9,8 @@ Page({
   },
 
   async onLoad() {
-    const { openid } = await cloud.getOpenId();
-    this.setData({ myId: openid });
+    const myId = await cloud.getMyId();
+    this.setData({ myId });
     this.loadTransactions();
   },
 

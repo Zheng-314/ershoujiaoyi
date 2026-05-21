@@ -29,12 +29,17 @@
     />
   </view>
 
-  <view class="empty" wx:if="{{products.length === 0 && !loading}}">
-    <text class="empty-text">暂无商品，快去发布吧~</text>
+  <view class="empty" wx:if="{{products.length === 0 && !loading && !firstLoad}}">
+    <text class="empty-icon"> </text>
+    <text class="empty-text">{{keyword ? '没有找到相关商品' : '暂无商品，快去发布吧~'}}</text>
   </view>
 
   <view class="loading-more" wx:if="{{loading}}">
     <text>加载中...</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{!hasMore && products.length > 0 && !loading}}">
+    <text>— 没有更多了 —</text>
   </view>
 
   <view class="publish-btn" bindtap="goPublish">

@@ -1,5 +1,5 @@
 {
-  "envId": "YOUR_CLOUD_ENV_ID",
+  "envId": "cloud1-d6gzaq3kk27de1266",
   "functionRoot": "cloudfunctions",
   "functionIgnoreRule": []
 }
