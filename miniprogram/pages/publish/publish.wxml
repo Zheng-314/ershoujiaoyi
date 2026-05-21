@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="section">
+    <text class="section-title">商品图片（最多9张）</text>
+    <view class="image-list">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image class="preview-img" src="{{item}}" mode="aspectFill" />
+        <view class="delete-btn" catchtap="deleteImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 9}}" bindtap="chooseImage">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="form-item">
+      <text class="label">标题</text>
+      <input class="input" placeholder="请输入商品标题" value="{{title}}" bindinput="onInput" data-field="title" maxlength="30" />
+    </view>
+    <view class="form-item">
+      <text class="label">描述</text>
+      <textarea class="textarea" placeholder="详细描述商品状况" value="{{description}}" bindinput="onInput" data-field="description" maxlength="500" />
+    </view>
+    <view class="form-item">
+      <text class="label">价格</text>
+      <input class="input" type="digit" placeholder="¥0.00" value="{{price}}" bindinput="onInput" data-field="price" />
+    </view>
+    <view class="form-item">
+      <text class="label">原价（选填）</text>
+      <input class="input" type="digit" placeholder="¥0.00" value="{{originalPrice}}" bindinput="onInput" data-field="originalPrice" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="form-item">
+      <text class="label">分类</text>
+      <picker mode="selector" range="{{categoryNames}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{category || '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">新旧程度</text>
+      <picker mode="selector" range="{{conditions}}" bindchange="onConditionChange">
+        <view class="picker-value">{{condition || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">交易校区</text>
+      <picker mode="selector" range="{{campuses}}" bindchange="onCampusChange">
+        <view class="picker-value">{{campus || '请选择校区'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="publish-action">
+    <button class="publish-btn" bindtap="onPublish" disabled="{{publishing}}">
+      {{publishing ? '发布中...' : '发布'}}
+    </button>
+  </view>
+</view>

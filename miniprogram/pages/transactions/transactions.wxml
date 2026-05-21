@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === '' ? 'active' : ''}}" bindtap="switchTab" data-status="">全部</view>
+    <view class="tab-item {{currentTab === 'dealing' ? 'active' : ''}}" bindtap="switchTab" data-status="dealing">交易中</view>
+    <view class="tab-item {{currentTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-status="completed">已完成</view>
+    <view class="tab-item {{currentTab === 'cancelled' ? 'active' : ''}}" bindtap="switchTab" data-status="cancelled">已取消</view>
+  </view>
+
+  <view class="transaction-list">
+    <view class="txn-card" wx:for="{{transactions}}" wx:key="_id">
+      <image class="txn-image" src="{{item.product.images[0]}}" mode="aspectFill" bindtap="goDetail" data-id="{{item.productId}}" />
+      <view class="txn-info">
+        <text class="txn-title">{{item.product.title}}</text>
+        <text class="txn-price">¥{{item.price}}</text>
+        <view class="txn-meta">
+          <text class="txn-role">{{item.buyerId === myId ? '我买的' : '我卖的'}}</text>
+          <text class="txn-status status-{{item.status}}">{{item.status === 'dealing' ? '交易中' : item.status === 'completed' ? '已完成' : '已取消'}}</text>
+        </view>
+        <view class="txn-actions" wx:if="{{item.status === 'dealing'}}">
+          <button class="action-btn complete-btn" catchtap="confirmTransaction" data-id="{{item._id}}">确认完成</button>
+          <button class="action-btn cancel-btn" catchtap="cancelTransaction" data-id="{{item._id}}">取消交易</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{transactions.length === 0 && !loading}}">
+    <text class="empty-text">暂无交易记录</text>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="container">
+  <scroll-view class="message-list" scroll-y scroll-into-view="{{lastMsgId}}" scroll-with-animation>
+    <view
+      wx:for="{{messages}}"
+      wx:key="_id"
+      id="msg-{{index}}"
+      class="message-item {{item.senderId === myId ? 'self' : 'other'}}"
+    >
+      <image class="msg-avatar" src="{{item.senderId === myId ? myAvatar : otherAvatar}}" />
+      <view class="msg-bubble">
+        <image wx:if="{{item.type === 'image'}}" class="msg-image" src="{{item.content}}" mode="widthFix" bindtap="previewMsgImage" data-src="{{item.content}}" />
+        <text wx:else class="msg-text">{{item.content}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <view class="input-action" bindtap="sendImage">
+      <text> </text>
+    </view>
+    <input
+      class="msg-input"
+      placeholder="输入消息"
+      value="{{inputValue}}"
+      bindinput="onInput"
+      bindconfirm="sendText"
+      confirm-type="send"
+    />
+    <view class="send-btn" bindtap="sendText">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

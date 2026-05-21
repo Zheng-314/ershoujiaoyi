@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索二手好物" bindinput="onSearchInput" bindconfirm="onSearch" value="{{keyword}}" />
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x>
+    <view class="category-list">
+      <view
+        class="category-item {{currentCategory === '' ? 'active' : ''}}"
+        bindtap="onCategoryTap"
+        data-category=""
+      >全部</view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="name"
+        class="category-item {{currentCategory === item.name ? 'active' : ''}}"
+        bindtap="onCategoryTap"
+        data-category="{{item.name}}"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="product-list">
+    <product-card
+      wx:for="{{products}}"
+      wx:key="_id"
+      item="{{item}}"
+      bind:tap="onProductTap"
+    />
+  </view>
+
+  <view class="empty" wx:if="{{products.length === 0 && !loading}}">
+    <text class="empty-text">暂无商品，快去发布吧~</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="publish-btn" bindtap="goPublish">
+    <text>+</text>
+  </view>
+</view>

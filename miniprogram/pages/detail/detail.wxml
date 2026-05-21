@@ -1,0 +1,44 @@
+<view class="container">
+  <swiper class="image-swiper" indicator-dots circular>
+    <swiper-item wx:for="{{product.images}}" wx:key="*this">
+      <image class="swiper-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" />
+    </swiper-item>
+  </swiper>
+
+  <view class="info-section">
+    <text class="price">¥{{product.price}}</text>
+    <text class="original-price" wx:if="{{product.originalPrice}}">原价 ¥{{product.originalPrice}}</text>
+    <text class="title">{{product.title}}</text>
+    <view class="tags">
+      <text class="tag">{{product.condition}}</text>
+      <text class="tag">{{product.category}}</text>
+      <text class="tag">{{product.campus}}</text>
+    </view>
+    <text class="description">{{product.description}}</text>
+    <text class="view-count">{{product.viewCount}} 人浏览</text>
+  </view>
+
+  <view class="seller-section">
+    <image class="seller-avatar" src="{{seller.avatarUrl}}" />
+    <view class="seller-info">
+      <text class="seller-name">{{seller.nickName}}</text>
+      <text class="seller-campus">{{seller.campus || '未设置校区'}}</text>
+    </view>
+    <text class="seller-credit">信用 {{seller.credit}}分</text>
+  </view>
+
+  <view class="action-bar">
+    <view class="action-icon" bindtap="onFavorite">
+      <text>{{favored ? '★' : '☆'}}</text>
+    </view>
+    <view class="action-icon" bindtap="onShare">
+      <text>↗</text>
+    </view>
+    <view class="action-btn primary" bindtap="onWant" wx:if="{{!isOwner}}">
+      <text>我想要</text>
+    </view>
+    <view class="action-btn sold" bindtap="onMarkSold" wx:if="{{isOwner && product.status === 'on_sale'}}">
+      <text>标记已售出</text>
+    </view>
+  </view>
+</view>

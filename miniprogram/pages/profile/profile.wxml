@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="user-card">
+    <image class="avatar" src="{{user.avatarUrl || '/images/default-avatar.png'}}" />
+    <view class="user-info">
+      <text class="nick-name">{{user.nickName || '深大用户'}}</text>
+      <text class="campus">{{user.campus || '未设置校区'}}</text>
+    </view>
+    <view class="credit-badge">
+      <text class="credit-num">{{user.credit}}</text>
+      <text class="credit-label">信用分</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goMyListings">
+      <text class="menu-icon"> </text>
+      <text class="menu-text">我的发布</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goTransactions">
+      <text class="menu-icon"> </text>
+      <text class="menu-text">交易记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFavorites">
+      <text class="menu-icon">⭐</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="editProfile">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-text">编辑资料</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showEdit}}" bindtap="closeEdit">
+  <view class="modal-content" catchtap="">
+    <text class="modal-title">编辑资料</text>
+    <view class="edit-item">
+      <text class="edit-label">昵称</text>
+      <input class="edit-input" value="{{editForm.nickName}}" bindinput="onEditInput" data-field="nickName" />
+    </view>
+    <view class="edit-item">
+      <text class="edit-label">校区</text>
+      <picker mode="selector" range="{{campuses}}" bindchange="onCampusPick">
+        <view class="edit-picker">{{editForm.campus || '请选择校区'}}</view>
+      </picker>
+    </view>
+    <view class="edit-item">
+      <text class="edit-label">联系方式</text>
+      <input class="edit-input" value="{{editForm.contact}}" bindinput="onEditInput" data-field="contact" placeholder="微信号/QQ/手机号" />
+    </view>
+    <button class="save-btn" bindtap="saveProfile">保存</button>
+  </view>
+</view>
