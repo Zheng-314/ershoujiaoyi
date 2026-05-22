@@ -1,6 +1,7 @@
 <view class="container">
   <view class="search-bar">
-    <input class="search-input" placeholder="搜索二手好物" bindinput="onSearchInput" bindconfirm="onSearch" value="{{keyword}}" />
+    <view class="search-icon"> </view>
+    <input class="search-input" placeholder="搜索校园好物" bindinput="onSearchInput" bindconfirm="onSearch" value="{{keyword}}" />
   </view>
 
   <scroll-view class="category-scroll" scroll-x>
@@ -20,13 +21,17 @@
     </view>
   </scroll-view>
 
-  <view class="product-list">
-    <product-card
-      wx:for="{{products}}"
-      wx:key="_id"
-      item="{{item}}"
-      bind:tap="onProductTap"
-    />
+  <view class="product-grid">
+    <view class="product-col">
+      <view wx:for="{{products}}" wx:key="_id" wx:if="{{index % 2 === 0}}">
+        <product-card item="{{item}}" bind:tap="onProductTap" />
+      </view>
+    </view>
+    <view class="product-col">
+      <view wx:for="{{products}}" wx:key="_id" wx:if="{{index % 2 === 1}}">
+        <product-card item="{{item}}" bind:tap="onProductTap" />
+      </view>
+    </view>
   </view>
 
   <view class="empty" wx:if="{{products.length === 0 && !loading && !firstLoad}}">
