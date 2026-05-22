@@ -5,13 +5,14 @@
   padding: 40rpx 32rpx;
   margin: 24rpx;
   border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(7, 193, 96, 0.3);
 }
 
 .avatar {
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
-  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
 }
 
 .user-info {
@@ -39,7 +40,7 @@
 
 .credit-num {
   display: block;
-  font-size: 36rpx;
+  font-size: 40rpx;
   font-weight: bold;
   color: #fff;
 }
@@ -50,10 +51,11 @@
 }
 
 .menu-section {
-  margin: 24rpx;
+  margin: 0 24rpx 24rpx;
   background: #fff;
   border-radius: 16rpx;
   overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
 }
 
 .menu-item {
@@ -67,9 +69,40 @@
   border-bottom: none;
 }
 
+.menu-item:active {
+  background: #f8f8f8;
+}
+
 .menu-icon {
-  font-size: 36rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-right: 20rpx;
+}
+
+.menu-icon text {
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.icon-green {
+  background: #07c160;
+}
+
+.icon-blue {
+  background: #1e80ff;
+}
+
+.icon-orange {
+  background: #ff6b35;
+}
+
+.icon-gray {
+  background: #999;
 }
 
 .menu-text {
@@ -123,17 +156,20 @@
   color: #666;
 }
 
-.edit-input, .edit-picker {
+.edit-input,
+.edit-picker {
   flex: 1;
   font-size: 28rpx;
 }
 
 .save-btn {
   margin-top: 32rpx;
-  background: #07c160;
+  background: linear-gradient(135deg, #07c160, #06ad56);
   color: #fff;
   border-radius: 40rpx;
   font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
 }
 
 .footer-text {
