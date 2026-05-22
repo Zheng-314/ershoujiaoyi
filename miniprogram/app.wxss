@@ -1,3 +1,9 @@
+/* ===== 设计系统 ===== */
+/* 配色: 主色 #07C160, 价格 #FF6B35, 警告 #FF4444 */
+/* 圆角: 卡片 16rpx, 按钮 40rpx, 输入框 12rpx, 胶囊 32rpx */
+/* 阴影: 卡片 0 2rpx 12rpx rgba(0,0,0,0.06) */
+/* 间距: 页面边距 24rpx, 卡片间距 16rpx */
+
 page {
   background-color: #f5f5f5;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
