@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="product-card" wx:for="{{products}}" wx:key="_id">
+    <image class="product-image" src="{{item.images[0]}}" mode="aspectFill" bindtap="goDetail" data-id="{{item._id}}" />
+    <view class="product-info">
+      <text class="product-title">{{item.title}}</text>
+      <text class="product-price">¥{{item.price}}</text>
+      <view class="product-bottom">
+        <text class="status-tag {{item.status === 'sold' ? 'status-sold' : 'status-onsale'}}">{{item.status === 'sold' ? '已售出' : '在售'}}</text>
+        <view class="actions">
+          <view class="action-btn mark-sold" wx:if="{{item.status === 'on_sale'}}" catchtap="markSold" data-id="{{item._id}}">标记已售</view>
+          <view class="action-btn delete-btn" catchtap="deleteProduct" data-id="{{item._id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{products.length === 0 && !loading}}">
+    <text class="empty-icon"> </text>
+    <text class="empty-text">还没有发布过商品</text>
+  </view>
+</view>

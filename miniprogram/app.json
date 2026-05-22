@@ -7,6 +7,7 @@
     "pages/chat/chat",
     "pages/transactions/transactions",
     "pages/profile/profile",
+    "pages/my-listings/my-listings",
     "pages/privacy/privacy",
     "pages/agreement/agreement"
   ],

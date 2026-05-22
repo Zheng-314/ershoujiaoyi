@@ -22,7 +22,7 @@ Page({
   },
 
   goMyListings() {
-    wx.navigateTo({ url: '/pages/index/index?myListings=true' });
+    wx.navigateTo({ url: '/pages/my-listings/my-listings' });
   },
 
   goTransactions() {
