@@ -30,6 +30,7 @@
   border-radius: 16rpx;
   padding: 20rpx;
   margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
 }
 
 .txn-image {
@@ -58,7 +59,7 @@
 .txn-price {
   font-size: 32rpx;
   font-weight: bold;
-  color: #ff4444;
+  color: #ff6b35;
   margin-top: 8rpx;
 }
 
