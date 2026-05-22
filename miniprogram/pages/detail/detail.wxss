@@ -1,3 +1,11 @@
+.container {
+  padding-bottom: 140rpx;
+}
+
+.swiper-wrap {
+  position: relative;
+}
+
 .image-swiper {
   width: 100%;
   height: 750rpx;
@@ -8,16 +16,32 @@
   height: 100%;
 }
 
+.swiper-counter {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
 .info-section {
   background: #fff;
   padding: 24rpx;
   margin-top: 16rpx;
 }
 
+.price-row {
+  display: flex;
+  align-items: baseline;
+}
+
 .price {
-  font-size: 48rpx;
+  font-size: 52rpx;
   font-weight: bold;
-  color: #ff4444;
+  color: #ff6b35;
 }
 
 .original-price {
@@ -33,6 +57,7 @@
   font-weight: 500;
   color: #333;
   margin-top: 16rpx;
+  line-height: 1.5;
 }
 
 .tags {
@@ -43,10 +68,23 @@
 
 .tag {
   font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.tag-condition {
   color: #07c160;
   background: #e8f8ee;
-  padding: 4rpx 16rpx;
-  border-radius: 8rpx;
+}
+
+.tag-category {
+  color: #1e80ff;
+  background: #e8f0ff;
+}
+
+.tag-campus {
+  color: #999;
+  background: #f5f5f5;
 }
 
 .description {
@@ -54,13 +92,13 @@
   font-size: 28rpx;
   color: #666;
   margin-top: 20rpx;
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
 .view-count {
   display: block;
   font-size: 22rpx;
-  color: #bbb;
+  color: #ccc;
   margin-top: 16rpx;
 }
 
@@ -72,11 +110,15 @@
   margin-top: 16rpx;
 }
 
+.seller-avatar-wrap {
+  margin-right: 16rpx;
+}
+
 .seller-avatar {
   width: 80rpx;
   height: 80rpx;
   border-radius: 50%;
-  margin-right: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
 .seller-info {
@@ -96,9 +138,30 @@
   margin-top: 4rpx;
 }
 
+.credit-wrap {
+  text-align: right;
+}
+
 .seller-credit {
+  display: block;
   font-size: 22rpx;
   color: #07c160;
+  font-weight: 500;
+}
+
+.credit-bar {
+  width: 100rpx;
+  height: 6rpx;
+  background: #e8f8ee;
+  border-radius: 3rpx;
+  margin-top: 6rpx;
+  overflow: hidden;
+}
+
+.credit-bar-fill {
+  height: 100%;
+  background: #07c160;
+  border-radius: 3rpx;
 }
 
 .action-bar {
@@ -111,7 +174,7 @@
   background: #fff;
   padding: 16rpx 24rpx;
   padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
-  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
 }
 
 .action-icon {
@@ -125,8 +188,12 @@
   flex: 1;
   text-align: center;
   padding: 20rpx 0;
-  border-radius: 40rpx;
+  border-radius: 44rpx;
   margin-left: 16rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .action-btn text {
@@ -136,7 +203,7 @@
 }
 
 .action-btn.primary {
-  background: #07c160;
+  background: linear-gradient(135deg, #07c160, #06ad56);
 }
 
 .action-btn.sold {
@@ -149,8 +216,4 @@
 
 .action-btn.delete text {
   color: #999;
-}
-
-.container {
-  padding-bottom: 140rpx;
 }

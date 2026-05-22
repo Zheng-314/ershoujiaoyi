@@ -1,30 +1,42 @@
 <view class="container">
-  <swiper class="image-swiper" indicator-dots circular>
-    <swiper-item wx:for="{{product.images}}" wx:key="*this">
-      <image class="swiper-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" />
-    </swiper-item>
-  </swiper>
+  <view class="swiper-wrap">
+    <swiper class="image-swiper" indicator-dots circular>
+      <swiper-item wx:for="{{product.images}}" wx:key="*this">
+        <image class="swiper-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" />
+      </swiper-item>
+    </swiper>
+    <view class="swiper-counter" wx:if="{{product.images.length > 1}}">{{product.images.length}} 图</view>
+  </view>
 
   <view class="info-section">
-    <text class="price">¥{{product.price}}</text>
-    <text class="original-price" wx:if="{{product.originalPrice}}">原价 ¥{{product.originalPrice}}</text>
+    <view class="price-row">
+      <text class="price">¥{{product.price}}</text>
+      <text class="original-price" wx:if="{{product.originalPrice}}">原价 ¥{{product.originalPrice}}</text>
+    </view>
     <text class="title">{{product.title}}</text>
     <view class="tags">
-      <text class="tag">{{product.condition}}</text>
-      <text class="tag">{{product.category}}</text>
-      <text class="tag">{{product.campus}}</text>
+      <text class="tag tag-condition">{{product.condition}}</text>
+      <text class="tag tag-category">{{product.category}}</text>
+      <text class="tag tag-campus">{{product.campus}}</text>
     </view>
     <text class="description">{{product.description}}</text>
     <text class="view-count">{{product.viewCount}} 人浏览</text>
   </view>
 
   <view class="seller-section">
-    <image class="seller-avatar" src="{{seller.avatarUrl}}" />
+    <view class="seller-avatar-wrap">
+      <image class="seller-avatar" src="{{seller.avatarUrl}}" />
+    </view>
     <view class="seller-info">
       <text class="seller-name">{{seller.nickName}}</text>
       <text class="seller-campus">{{seller.campus || '未设置校区'}}</text>
     </view>
-    <text class="seller-credit">信用 {{seller.credit}}分</text>
+    <view class="credit-wrap">
+      <text class="seller-credit">{{seller.credit}}分</text>
+      <view class="credit-bar">
+        <view class="credit-bar-fill" style="width: {{seller.credit}}%"></view>
+      </view>
+    </view>
   </view>
 
   <view class="action-bar">
