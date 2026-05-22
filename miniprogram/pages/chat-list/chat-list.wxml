@@ -20,6 +20,7 @@
   </view>
 
   <view class="empty" wx:if="{{conversations.length === 0 && !loading}}">
+    <text class="empty-icon"> </text>
     <text class="empty-text">暂无消息</text>
   </view>
 </view>
